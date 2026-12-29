@@ -59,6 +59,8 @@ h2{font-size:40px;margin:4px 0 12px;color:var(--g);line-height:1.2}
 .cb{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .cb h3{margin:0;font-size:21px;color:var(--g)}
 .cb .d{color:var(--mut);font-size:15px;margin:0}
+.price{margin:-4px 0 0;font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}.price b{font-size:18px;color:var(--gold);font-weight:800;white-space:nowrap}.price span{white-space:nowrap}
+.priceNote{margin:-6px 0 18px;font-size:14px;color:var(--mut)}
 .std{background:#f3efe4;border-radius:12px;padding:10px 12px;font-size:14px}
 .std b{color:var(--g);display:block;font-size:13px;margin-bottom:4px}
 .std .x{text-decoration:line-through;color:#a0a0a0}
@@ -221,6 +223,7 @@ nav.top .brand span{display:none}.gal{columns:2 140px;column-gap:10px}.gal figur
 <div class="eyebrow">העמדות שלנו</div>
 <h2><span id="stCount"></span> עמדות לאירוע שלכם</h2>
 <p class="lead">לחצו על "הוספה לאירוע" כדי לבנות הצעה, ועל "+ הוספת תוספות בתשלום" כדי לבחור שדרוגים. תמונות שמסומנות "להמחשה" הן הדמיה עד שיתווספו צילומים מהשטח.</p>
+<p class="priceNote">מחירים ל-200 מנות, לפני מע״מ. לכמויות אחרות ולשאר העמדות – הצעת מחיר מותאמת.</p>
 <div class="filters" id="stFilters"></div>
 <div class="grid" id="stGrid"></div>
 </div></section>
@@ -342,21 +345,21 @@ const EXW=['טופינג שוקולד לבן','רוטב קוקוס שוקולד 
 const EXI=['סירופ שוקולד','ערבסקי קרמל','ערבסקי פטל','ערבסקי תפוז','רוטב פירות יער','קרם פיסטוק','קרם אוראו','קרם טופי','חמאת בוטנים','אבני ירח','בייגלה מצופה','כדורי פופינג','גליליות','ממרח שוקולד אגוזי לוז פרווה'];
 const DAIRY=new Set(['ריבת חלב','טופינג ריבת חלב','קרם קינדר לבן (ציארה)','בסיס חלב','טופינג שוקולד לבן','רוטב קוקוס שוקולד לבן','שוקולד לבן']);
 const ST=[
-{id:'coffee',n:'עמדות קפה',c:'drinks',img:['ev2_coffee_bar','coffee1','ev2_coffee_latte','coffee2','coffee3'],d:'בר קפה ותה עם בריסטה — אספרסו, הפוך ולאטה-ארט, תה ומשקאות חמים.'},
-{id:'waffle',n:'וופל בלגי על מקל',c:'sweets',img:['waffle1','waffle2','waffle3','waffle4'],d:'וופל בלגי חם על מקל, מוכן במקום ומקושט לפי בחירת האורח.',std:STDW,ex:EXW},
-{id:'shakes',n:'שייקים (פרי שייק)',c:'drinks',img:['shake1','ev3_shake_bar','shake2','shake3','shake4'],d:'בר פרי שייק מפירות טריים, נטחן מול האורחים.',stdT:'טעמים ובסיס כלולים בסטנדרט',std:['תות','תמר','בננה','מנגו','אננס','מלון','בסיס מים או תפוזים'],ex:['בסיס חלב','בסיס חלב שקדים','אוכמניות','קיווי','אפרסק','דובדבן','פסיפלורה','פטל שחור','ליצ\'י','אסאי','שדרוג אוריאו/לוטוס/רוטב שוקולד']},
+{id:'coffee',n:'עמדות קפה',price:'4,050',priceNote:'עד 3 שעות',c:'drinks',img:['ev2_coffee_bar','coffee1','ev2_coffee_latte','coffee2','coffee3'],d:'בר קפה ותה עם בריסטה — אספרסו, הפוך ולאטה-ארט, תה ומשקאות חמים.'},
+{id:'waffle',n:'וופל בלגי על מקל',price:'4,500',c:'sweets',img:['waffle1','waffle2','waffle3','waffle4'],d:'וופל בלגי חם על מקל, מוכן במקום ומקושט לפי בחירת האורח.',std:STDW,ex:EXW},
+{id:'shakes',n:'שייקים (פרי שייק)',price:'5,400',c:'drinks',img:['shake1','ev3_shake_bar','shake2','shake3','shake4'],d:'בר פרי שייק מפירות טריים, נטחן מול האורחים.',stdT:'טעמים ובסיס כלולים בסטנדרט',std:['תות','תמר','בננה','מנגו','אננס','מלון','בסיס מים או תפוזים'],ex:['בסיס חלב','בסיס חלב שקדים','אוכמניות','קיווי','אפרסק','דובדבן','פסיפלורה','פטל שחור','ליצ\'י','אסאי','שדרוג אוריאו/לוטוס/רוטב שוקולד']},
 {id:'barad',n:'ברדים',c:'drinks',img:['g_barad'],gen:1,d:'ברד קר ומרענן בטעמים צבעוניים — מושלם לאירועי קיץ.',stdT:'כל הטעמים כלולים ללא תוספת תשלום',std:['אבטיח','למבדה פירות','ענבים','מנגו'],exT:'בחירת טעמים',exB:'בחירת טעמים',exH:'סמנו את הטעמים שתרצו באירוע',free:1,ex:['אבטיח','למבדה פירות','ענבים','מנגו']},
-{id:'american',n:'גלידה אמריקאית',c:'icecream',img:['g_american-icecream'],gen:1,d:'גלידה אמריקאית רכה בטעמי וניל ושוקולד — חלבי או פרווה לבחירה.',std:['וניל ושוקולד'].concat(STDW),exT:'בחירת תוספות',exB:'בחירת תוספות',exH:'כל התוספות כלולות ללא תוספת תשלום — סמנו את התוספות שתרצו',free:1,ex:EXI,toggle:1},
-{id:'popcorn',n:'פופקורן',c:'snacks',img:['pop1','pop2','pop3'],d:'מכונת פופקורן קלאסית — פופקורן טרי וחם בקופסאות.'},
-{id:'cotton',n:'שערות סבתא',c:'snacks',img:['cotton1','cotton2','cotton3'],d:'עגלת שערות סבתא — ענני סוכר שמסובבים מול הילדים והמבוגרים.'},
+{id:'american',n:'גלידה אמריקאית',price:'5,400',c:'icecream',img:['g_american-icecream'],gen:1,d:'גלידה אמריקאית רכה בטעמי וניל ושוקולד — חלבי או פרווה לבחירה.',std:['וניל ושוקולד'].concat(STDW),exT:'בחירת תוספות',exB:'בחירת תוספות',exH:'כל התוספות כלולות ללא תוספת תשלום — סמנו את התוספות שתרצו',free:1,ex:EXI,toggle:1},
+{id:'popcorn',n:'פופקורן',price:'2,250',c:'snacks',img:['pop1','pop2','pop3'],d:'מכונת פופקורן קלאסית — פופקורן טרי וחם בקופסאות.'},
+{id:'cotton',n:'שערות סבתא',price:'2,700',c:'snacks',img:['cotton1','cotton2','cotton3'],d:'עגלת שערות סבתא — ענני סוכר שמסובבים מול הילדים והמבוגרים.'},
 {id:'crepe',n:'קרפ צרפתי',c:'sweets',img:['g_crepe'],gen:1,d:'קרפ צרפתי דק שמוכן על פלטה מול האורחים, ממולא ומקופל.',std:['רוטב שוקולד','שוקולד לבן','שוקולד רגיל (שחור)','פרי העונה','מקופלת'],ex:['ממרח לוטוס','עוגיות לוטוס מפוררות','ריבת חלב','ממרח חלבה','קרם קינדר לבן (ציארה)','רוטב תות','רוטב פירות יער','רוטב פסיפלורה','דבש','טחינה','פצפוני מרשמלו','שברי אוריאו','אגוזי מלך','פקאן סיני','קרוקנט לוז']},
 {id:'pizza',n:'דוכן פיצה',c:'savory',img:['g_pizza'],gen:1,k:'d',d:'פיצות אישיות שנאפות במקום בתנור פיצה, חמות ישר מהתנור.'},
 {id:'sahlab',n:'סחלב חם וסיידר חם',c:'drinks',img:['ev2_sachlav_bar','st_sachlav_disp'],k:'p',d:'סחלב חם וסיידר תפוחים חם עם קינמון — עמדה חורפית ומחממת.'},
-{id:'churros',n:'צ\'ורוס ארגנטינאי',c:'sweets',img:['g_churros'],gen:1,d:'צ\'ורוס זהוב וטרי, מפודר בסוכר וקינמון ומוגש עם רטבים.',std:STDW.concat(['קרמל מלוח']),ex:EXW},
+{id:'churros',n:'צ\'ורוס ארגנטינאי',price:'6,300',c:'sweets',img:['g_churros'],gen:1,d:'צ\'ורוס זהוב וטרי, מפודר בסוכר וקינמון ומוגש עם רטבים.',std:STDW.concat(['קרמל מלוח']),ex:EXW},
 {id:'fondue',n:'פונדו שוקולד בצורת מפל',c:'sweets',img:['g_fondue'],gen:1,d:'מפל שוקולד זורם עם מגוון פריטים לטבילה.',exT:'פריטי טבילה בתשלום',ex:['מרשמלו','מיני נשיקות','תותים','בננה','בייגלה','עוגיות','אגוזים','קוקוס']},
 {id:'pancakes',n:'מיני פנקייקים',c:'sweets',img:['g_mini-pancakes'],gen:1,d:'מיני פנקייקים רכים שמוכנים על פלטה ומוגשים בקונוס עם תוספות.',std:STDW,ex:EXW},
 {id:'breakfast',n:'עמדת ארוחת בוקר לאירוע',c:'savory',img:['ev1_brunch_top','ev1_brunch_cheese','ev1_brunch_buffet','ev1_brunch_croiss'],k:'d',d:'ארוחת בוקר עשירה לאירוע, מוגשת בעמדת בוטיק עם מגוון טרי ומפנק.',stdT:'מה כוללת העמדה',std:['מבחר סלטים','מבחר גבינות','מבחר מטבלים','מאפים ולחמים','מבחר סוגים של חביתות (אומלטים, מקושקשת ועוד)']},
-{id:'muesli',n:'עמדת מוזלי',c:'savory',img:['st_muesli_table','st_muesli_cups'],k:'d',d:'עמדת מוזלי ויוגורט בריאה וצבעונית — כל אורח מרכיב את הקערה שלו.',stdT:'מה כוללת העמדה',std:['יוגורט','מוזלי וגרנולה קראנצ\'ית','פירות העונה טריים','סילאן','דבש','רוטב מייפל','אגוזי מלך','שקדים','קוקוס','צימוקים וחמוציות','שוקולד צ\'יפס','זרעי צ\'יה ודלעת']},
+{id:'muesli',n:'עמדת מוזלי',price:'6,300',c:'savory',img:['st_muesli_table','st_muesli_cups'],k:'d',d:'עמדת מוזלי ויוגורט בריאה וצבעונית — כל אורח מרכיב את הקערה שלו.',stdT:'מה כוללת העמדה',std:['יוגורט','מוזלי וגרנולה קראנצ\'ית','פירות העונה טריים','סילאן','דבש','רוטב מייפל','אגוזי מלך','שקדים','קוקוס','צימוקים וחמוציות','שוקולד צ\'יפס','זרעי צ\'יה ודלעת']},
 {id:'dutchfries',n:'דוכן צ\'יפס הולנדי',c:'savory',img:['g_dutch-fries'],gen:1,k:'p',d:'צ\'יפס הולנדי עבה ופריך, מוגש חם בקונוס עם מבחר רטבים.',stdT:'רטבים כלולים בסטנדרט ללא תוספת תשלום',std:['קטשופ','מיונז','איולי שום','צ\'ילי מתוק','רוטב אלף האיים','חרדל','רוטב שום']},
 {id:'fruitcake',n:'עמדת קייק פירות',c:'sweets',img:['g_fruit-cake'],gen:1,k:'p',d:'קייק פירות מעוצב — עוגת פירות העונה טריים, חתוכים ומסודרים בשכבות צבעוניות, לאירועים.'},
 {id:'froyo',n:'עמדת פרוזן יוגורט',c:'icecream',img:['g_frozen-yogurt'],gen:1,d:'פרוזן יוגורט קרמי ממכונה, עם פירות העונה ורטבים כמו בוופל בלגי.',std:['פירות העונה'].concat(STDW),ex:EXW}
@@ -413,7 +416,7 @@ function kosTag(s){return s.k==='d'?'<span class="kos d">חלבי</span>':''}
 function buildCards(){
   $$('#whyCount,#stCount').forEach(e=>e.textContent=ST.length);
   $('#stFilters').innerHTML=CATS.map((c,i)=>'<button data-f="'+c[0]+'" class="'+(i?'':'on')+'">'+c[1]+'</button>').join('');
-  $('#stGrid').innerHTML=ST.map(s=>'<article class="card" data-c="'+s.c+'" id="card-'+s.id+'"><div class="ph" data-lbset="st-'+s.id+'"><img alt="'+esc(s.n)+'" loading="lazy">'+(s.gen?'<span class="badge">להמחשה</span>':'<span class="badge real">צילום מהשטח</span>')+kosTag(s)+'</div><div class="cb"><h3>'+esc(s.n)+'</h3><p class="d">'+esc(s.d)+'</p><div class="dyn" style="display:flex;flex-direction:column;gap:10px;flex:1"></div></div></article>').join('');
+  $('#stGrid').innerHTML=ST.map(s=>'<article class="card" data-c="'+s.c+'" id="card-'+s.id+'"><div class="ph" data-lbset="st-'+s.id+'"><img alt="'+esc(s.n)+'" loading="lazy">'+(s.gen?'<span class="badge">להמחשה</span>':'<span class="badge real">צילום מהשטח</span>')+kosTag(s)+'</div><div class="cb"><h3>'+esc(s.n)+'</h3>'+(s.price?'<p class="price"><b><bdi>'+s.price+' ₪</bdi></b> <span>ל-200 מנות · לפני מע״מ'+(s.priceNote?' · '+s.priceNote:'')+'</span></p>':'')+'<p class="d">'+esc(s.d)+'</p><div class="dyn" style="display:flex;flex-direction:column;gap:10px;flex:1"></div></div></article>').join('');
   ST.forEach(s=>{$('#card-'+s.id+' img').src=IMG[s.img[0]]});
 }
 function renderCards(){ST.forEach(s=>{const c=$('#card-'+s.id);c.querySelector('.dyn').innerHTML=cardDyn(s)})}
