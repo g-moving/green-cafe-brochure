@@ -39,11 +39,13 @@ img{display:block;max-width:100%}
 .meta .fx{font-weight:700}
 
 /* photos */
-.photos{display:grid;grid-template-columns:1.08fr .92fr;gap:3.5mm;padding:4.5mm 13mm 0;height:66mm}
+.photos{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr;gap:3mm;padding:4.5mm 13mm 0;height:74mm}
 .photos figure{margin:0;position:relative;overflow:hidden;border-radius:3.5mm;background:#ddd;box-shadow:0 3mm 8mm rgba(20,38,28,.14)}
+.photos .hero{grid-row:1 / span 2}
 .photos img{width:100%;height:100%;object-fit:cover}
-.photos figure:first-child img{object-position:center 42%}
-.photos figure:last-child img{object-position:center 40%}
+.photos .hero img{object-position:center 58%}
+.photos .side-a img{object-position:center 55%}
+.photos .side-d img{object-position:center 42%}
 .photos figcaption{position:absolute;bottom:3mm;inset-inline-start:3mm;background:rgba(20,38,28,.82);color:#f1e7cf;font-size:9pt;padding:.8mm 3mm;border-radius:10px;border:1px solid rgba(201,169,106,.45)}
 
 /* intro */
@@ -108,7 +110,8 @@ img{display:block;max-width:100%}
   .meta{flex-wrap:wrap;gap:6px 18px;padding:16px 20px 0;font-size:15px}
   .meta div{flex:1 1 100%}
   .meta div:last-child{flex:1 1 100%}
-  .photos{padding:16px 20px 0;height:auto;gap:10px}
+  .photos{padding:16px 20px 0;height:auto;gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .photos .hero{grid-column:1 / -1;grid-row:auto;aspect-ratio:4/5}
   .photos figure{aspect-ratio:1/1}
   .photos figcaption{font-size:12px}
   .intro{padding:20px 20px 0}
@@ -160,8 +163,9 @@ img{display:block;max-width:100%}
   </div>
 
   <section class="photos">
-    <figure><img src="media/photos/st-muesli-table.jpg" alt="עמדת מוזלי ויוגורט של Green Cafe — כוסות יוגורט וקעריות תוספות"><figcaption>העמדה והתוספות</figcaption></figure>
-    <figure><img src="media/photos/st-muesli-cups.jpg" alt="כוסות מוזלי ויוגורט עם תוספות"><figcaption>כוסות מוזלי ויוגורט</figcaption></figure>
+    <figure class="hero"><img src="media/photos/muesli-hero.jpg" alt="כוסות יוגורט עם גרנולה, רימונים ופירות, וכפיות זהב"><figcaption>כוסות יוגורט עם תוספות</figcaption></figure>
+    <figure class="side-a"><img src="media/photos/muesli-table.jpg" alt="שולחן עמדת מוזלי ויוגורט של Green Cafe באירוע"><figcaption>העמדה באירוע</figcaption></figure>
+    <figure class="side-d"><img src="media/photos/muesli-cups.jpg" alt="כוסות מוזלי ויוגורט על מגשי עץ עם ענבים ופרחים"><figcaption>כוסות מוזלי ויוגורט</figcaption></figure>
   </section>
 
   <section class="intro">
@@ -190,7 +194,7 @@ img{display:block;max-width:100%}
   <section class="row2">
     <div class="price">
       <div class="lbl">מחיר העמדה</div>
-      <div class="amt"><span class="num">5,000 ₪</span></div>
+      <div class="amt"><span class="num">5,200 ₪</span></div>
       <div class="for">עבור <b>200 מנות</b></div>
       <div class="vat">המחיר אינו כולל מע״מ</div>
       <div class="oth">לכמויות אחרות — הצעת מחיר מותאמת</div>
